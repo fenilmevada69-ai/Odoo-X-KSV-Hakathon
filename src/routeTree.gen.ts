@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppVendorsRouteImport } from './routes/app.vendors'
+import { Route as AppRfqsRouteImport } from './routes/app.rfqs'
+import { Route as AppReportsRouteImport } from './routes/app.reports'
+import { Route as AppQuotationsRouteImport } from './routes/app.quotations'
+import { Route as AppOrdersRouteImport } from './routes/app.orders'
+import { Route as AppInvoicesRouteImport } from './routes/app.invoices'
+import { Route as AppDashboardRouteImport } from './routes/app.dashboard'
+import { Route as AppCompareRouteImport } from './routes/app.compare'
+import { Route as AppApprovalsRouteImport } from './routes/app.approvals'
+import { Route as AppActivityRouteImport } from './routes/app.activity'
+import { Route as AppRfqsNewRouteImport } from './routes/app.rfqs.new'
+import { Route as AppInvoicesIdRouteImport } from './routes/app.invoices.$id'
 
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -22,30 +40,176 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppVendorsRoute = AppVendorsRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRfqsRoute = AppRfqsRouteImport.update({
+  id: '/rfqs',
+  path: '/rfqs',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReportsRoute = AppReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppQuotationsRoute = AppQuotationsRouteImport.update({
+  id: '/quotations',
+  path: '/quotations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrdersRoute = AppOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppInvoicesRoute = AppInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDashboardRoute = AppDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCompareRoute = AppCompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsRoute = AppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppActivityRoute = AppActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRfqsNewRoute = AppRfqsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AppRfqsRoute,
+} as any)
+const AppInvoicesIdRoute = AppInvoicesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppInvoicesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/activity': typeof AppActivityRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/compare': typeof AppCompareRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/invoices': typeof AppInvoicesRouteWithChildren
+  '/app/orders': typeof AppOrdersRoute
+  '/app/quotations': typeof AppQuotationsRoute
+  '/app/reports': typeof AppReportsRoute
+  '/app/rfqs': typeof AppRfqsRouteWithChildren
+  '/app/vendors': typeof AppVendorsRoute
+  '/app/invoices/$id': typeof AppInvoicesIdRoute
+  '/app/rfqs/new': typeof AppRfqsNewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/activity': typeof AppActivityRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/compare': typeof AppCompareRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/invoices': typeof AppInvoicesRouteWithChildren
+  '/app/orders': typeof AppOrdersRoute
+  '/app/quotations': typeof AppQuotationsRoute
+  '/app/reports': typeof AppReportsRoute
+  '/app/rfqs': typeof AppRfqsRouteWithChildren
+  '/app/vendors': typeof AppVendorsRoute
+  '/app/invoices/$id': typeof AppInvoicesIdRoute
+  '/app/rfqs/new': typeof AppRfqsNewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
   '/login': typeof LoginRoute
+  '/app/activity': typeof AppActivityRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/compare': typeof AppCompareRoute
+  '/app/dashboard': typeof AppDashboardRoute
+  '/app/invoices': typeof AppInvoicesRouteWithChildren
+  '/app/orders': typeof AppOrdersRoute
+  '/app/quotations': typeof AppQuotationsRoute
+  '/app/reports': typeof AppReportsRoute
+  '/app/rfqs': typeof AppRfqsRouteWithChildren
+  '/app/vendors': typeof AppVendorsRoute
+  '/app/invoices/$id': typeof AppInvoicesIdRoute
+  '/app/rfqs/new': typeof AppRfqsNewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/app/activity'
+    | '/app/approvals'
+    | '/app/compare'
+    | '/app/dashboard'
+    | '/app/invoices'
+    | '/app/orders'
+    | '/app/quotations'
+    | '/app/reports'
+    | '/app/rfqs'
+    | '/app/vendors'
+    | '/app/invoices/$id'
+    | '/app/rfqs/new'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login'
-  id: '__root__' | '/' | '/login'
+  to:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/app/activity'
+    | '/app/approvals'
+    | '/app/compare'
+    | '/app/dashboard'
+    | '/app/invoices'
+    | '/app/orders'
+    | '/app/quotations'
+    | '/app/reports'
+    | '/app/rfqs'
+    | '/app/vendors'
+    | '/app/invoices/$id'
+    | '/app/rfqs/new'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/app/activity'
+    | '/app/approvals'
+    | '/app/compare'
+    | '/app/dashboard'
+    | '/app/invoices'
+    | '/app/orders'
+    | '/app/quotations'
+    | '/app/reports'
+    | '/app/rfqs'
+    | '/app/vendors'
+    | '/app/invoices/$id'
+    | '/app/rfqs/new'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
   LoginRoute: typeof LoginRoute
 }
 
@@ -58,6 +222,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -65,13 +236,159 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app/vendors': {
+      id: '/app/vendors'
+      path: '/vendors'
+      fullPath: '/app/vendors'
+      preLoaderRoute: typeof AppVendorsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rfqs': {
+      id: '/app/rfqs'
+      path: '/rfqs'
+      fullPath: '/app/rfqs'
+      preLoaderRoute: typeof AppRfqsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reports': {
+      id: '/app/reports'
+      path: '/reports'
+      fullPath: '/app/reports'
+      preLoaderRoute: typeof AppReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/quotations': {
+      id: '/app/quotations'
+      path: '/quotations'
+      fullPath: '/app/quotations'
+      preLoaderRoute: typeof AppQuotationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/orders': {
+      id: '/app/orders'
+      path: '/orders'
+      fullPath: '/app/orders'
+      preLoaderRoute: typeof AppOrdersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/invoices': {
+      id: '/app/invoices'
+      path: '/invoices'
+      fullPath: '/app/invoices'
+      preLoaderRoute: typeof AppInvoicesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/dashboard': {
+      id: '/app/dashboard'
+      path: '/dashboard'
+      fullPath: '/app/dashboard'
+      preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/compare': {
+      id: '/app/compare'
+      path: '/compare'
+      fullPath: '/app/compare'
+      preLoaderRoute: typeof AppCompareRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/approvals': {
+      id: '/app/approvals'
+      path: '/approvals'
+      fullPath: '/app/approvals'
+      preLoaderRoute: typeof AppApprovalsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/activity': {
+      id: '/app/activity'
+      path: '/activity'
+      fullPath: '/app/activity'
+      preLoaderRoute: typeof AppActivityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rfqs/new': {
+      id: '/app/rfqs/new'
+      path: '/new'
+      fullPath: '/app/rfqs/new'
+      preLoaderRoute: typeof AppRfqsNewRouteImport
+      parentRoute: typeof AppRfqsRoute
+    }
+    '/app/invoices/$id': {
+      id: '/app/invoices/$id'
+      path: '/$id'
+      fullPath: '/app/invoices/$id'
+      preLoaderRoute: typeof AppInvoicesIdRouteImport
+      parentRoute: typeof AppInvoicesRoute
+    }
   }
 }
 
+interface AppInvoicesRouteChildren {
+  AppInvoicesIdRoute: typeof AppInvoicesIdRoute
+}
+
+const AppInvoicesRouteChildren: AppInvoicesRouteChildren = {
+  AppInvoicesIdRoute: AppInvoicesIdRoute,
+}
+
+const AppInvoicesRouteWithChildren = AppInvoicesRoute._addFileChildren(
+  AppInvoicesRouteChildren,
+)
+
+interface AppRfqsRouteChildren {
+  AppRfqsNewRoute: typeof AppRfqsNewRoute
+}
+
+const AppRfqsRouteChildren: AppRfqsRouteChildren = {
+  AppRfqsNewRoute: AppRfqsNewRoute,
+}
+
+const AppRfqsRouteWithChildren =
+  AppRfqsRoute._addFileChildren(AppRfqsRouteChildren)
+
+interface AppRouteChildren {
+  AppActivityRoute: typeof AppActivityRoute
+  AppApprovalsRoute: typeof AppApprovalsRoute
+  AppCompareRoute: typeof AppCompareRoute
+  AppDashboardRoute: typeof AppDashboardRoute
+  AppInvoicesRoute: typeof AppInvoicesRouteWithChildren
+  AppOrdersRoute: typeof AppOrdersRoute
+  AppQuotationsRoute: typeof AppQuotationsRoute
+  AppReportsRoute: typeof AppReportsRoute
+  AppRfqsRoute: typeof AppRfqsRouteWithChildren
+  AppVendorsRoute: typeof AppVendorsRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppActivityRoute: AppActivityRoute,
+  AppApprovalsRoute: AppApprovalsRoute,
+  AppCompareRoute: AppCompareRoute,
+  AppDashboardRoute: AppDashboardRoute,
+  AppInvoicesRoute: AppInvoicesRouteWithChildren,
+  AppOrdersRoute: AppOrdersRoute,
+  AppQuotationsRoute: AppQuotationsRoute,
+  AppReportsRoute: AppReportsRoute,
+  AppRfqsRoute: AppRfqsRouteWithChildren,
+  AppVendorsRoute: AppVendorsRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
